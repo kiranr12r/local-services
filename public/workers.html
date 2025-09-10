@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workers - SmartWork</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">⚡ SmartWork</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Workers Section -->
+  <section id="workers">
+    <h2>Available Workers</h2>
+    <div class="worker-grid" id="worker-list">
+      <!-- Workers will load dynamically here -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 SmartWork. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Script to Fetch Workers -->
+  <script>
+    async function loadWorkers() {
+      try {
+        const res = await fetch('/api/workers');
+        const workers = await res.json();
+        const workerList = document.getElementById('worker-list');
+
+        workers.forEach(worker => {
+          const card = document.createElement('div');
+          card.classList.add('card');
+          card.innerHTML = `
+            <h3>${worker.name}</h3>
+            <p>${worker.service}</p>
+            <p>📞 ${worker.phone}</p>
+          `;
+          workerList.appendChild(card);
+        });
+      } catch (err) {
+        console.error("Error loading workers:", err);
+      }
+    }
+
+    loadWorkers();
+  </script>
+
+</body>
+</html>
